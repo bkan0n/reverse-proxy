@@ -125,6 +125,13 @@ bkan0n.com {
 	handle @brugbot {
 		reverse_proxy brugbot:8080
 	}
+
+	# Brug Parkour moderation dashboard (staff sign in with Discord). Only port 8080: the
+	# Online and Accounts admin listeners (8081) must never get a route here.
+	@brugadmin host brugadmin.bkan0n.com
+	handle @brugadmin {
+		reverse_proxy brugparkour-admin:8080
+	}
 }
 
 youngnebula.com {
