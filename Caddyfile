@@ -98,44 +98,9 @@ bkan0n.com {
 		import auth_monitoring
 		reverse_proxy auto-banner:8765
 	}
-
-	@brugparkour host brugparkour.bkan0n.com
-	handle @brugparkour {
-		reverse_proxy brugparkour-web:8080
-	}
-
-	@accounts host accounts.bkan0n.com
-	handle @accounts {
-		reverse_proxy brugparkour-accounts:8080
-	}
-
-	# Brug Parkour online service. Keep access logging off for these two hosts:
-	# the game's privacy page says the web server keeps no access log of visits.
-	@online_staging host online-staging.bkan0n.com
-	handle @online_staging {
-		reverse_proxy brugparkour-online-staging:8080
-	}
-
-	@online host online.bkan0n.com
-	handle @online {
-		reverse_proxy brugparkour-online:8080
-	}
-
-	@brugbot host brugbot.bkan0n.com
-	handle @brugbot {
-		reverse_proxy brugbot:8080
-	}
-
-	# Brug Parkour moderation dashboard (staff sign in with Discord). Only port 8080: the
-	# Online and Accounts admin listeners (8081) must never get a route here.
-	@brugadmin host brugadmin.bkan0n.com
-	handle @brugadmin {
-		reverse_proxy brugparkour-admin:8080
-	}
 }
 
-# Brug Parkour on its own domain. The bkan0n.com hosts above keep serving during the move:
-# installed games and launchers have them built in.
+# Brug Parkour.
 brug.pk {
 	tls {
 		dns cloudflare {env.BRUG_PK_CF_API_TOKEN}
