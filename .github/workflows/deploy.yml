@@ -81,6 +81,7 @@ jobs:
 
         env:
           BKAN0N_COM_CF_API_TOKEN: ${{ secrets.BKAN0N_COM_CF_API_TOKEN }}
+          BRUG_PK_CF_API_TOKEN: ${{ secrets.BRUG_PK_CF_API_TOKEN }}
           DOOM_PK_CF_API_TOKEN: ${{ secrets.DOOM_PK_CF_API_TOKEN }}
           GENJI_PK_CF_API_TOKEN: ${{ secrets.GENJI_PK_CF_API_TOKEN }}
           YOUNGNEBULA_COM_CF_API_TOKEN: ${{ secrets.YOUNGNEBULA_COM_CF_API_TOKEN }}
